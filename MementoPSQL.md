@@ -1,0 +1,51 @@
+- Show full processlist
+```
+SELECT * from pg_stat_activity;
+```
+
+- Create user and DB
+```
+su - postgres
+createdb db_name
+createuser user_name
+psql
+postgres=# alter user userName with encrypted password 'mypass';
+postgres=# grant all privileges on database dbName to userName;
+postgres=#\l
+```
+
+- User listing
+```
+psql
+postgres=#\du
+```
+
+- Show database size
+```
+SELECT pg_size_pretty(pg_database_size('mastercall_web2call'));
+```
+
+- Show table size
+```
+SELECT pg_size_pretty(pg_relation_size('my_table'));
+```
+
+- Show table size with index
+```
+SELECT pg_size_pretty(pg_total_relation_size('my_table'));
+```
+
+- Show replication status (I have to confirm) on slave
+```
+select now() - pg_last_xact_replay_timestamp() AS replication_delay;
+```
+
+- Show replication status (I have to confirm) on server
+```
+ select client_addr, state, sent_location, write_location, flush_location, replay_location from pg_stat_replication;
+```
+
+- Create a full copy on a server
+```
+pg_basebackup -D ${path} -h ${ip_of_master} -U ${user} -W -P
+```
