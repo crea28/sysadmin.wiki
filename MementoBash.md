@@ -68,3 +68,20 @@ if [ -z "${d}" ] || [ -z "${p}" ] ; then
 fi
 ```
 
+### GREP 
+
+#### find specific characters
+cat file.txt
+> [toto]
+[tata]
+
+grep -F "[" hosts | sed -e 's/\[//g' | sed -e 's/\]//g'
+> toto
+tata
+
+### Network
+#### find public ip
+```
+curl http://checkip.amazonaws.com/
+```
+
