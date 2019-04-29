@@ -85,3 +85,10 @@ tata
 curl http://checkip.amazonaws.com/
 ```
 
+### Sound
+#### Create and play sound
+```
+aptitude update && aptitude install sox libttspico-utils
+pico2wave -l fr-FR -w test.wav "bonjour !";
+play test.wav
+```
