@@ -91,4 +91,5 @@ curl http://checkip.amazonaws.com/
 aptitude update && aptitude install sox libttspico-utils
 pico2wave -l fr-FR -w test.wav "bonjour !";
 play test.wav
+pico2wave -l fr-FR -w test.wav "$`cat test.txt`"
 ```
