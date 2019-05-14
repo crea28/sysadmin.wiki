@@ -93,3 +93,15 @@ pico2wave -l fr-FR -w test.wav "bonjour !";
 play test.wav
 pico2wave -l fr-FR -w test.wav "$`cat test.txt`"
 ```
+
+### Sed hacks
+#### add a line (at line 5) in a file
+```
+sed -i '5 a\  test' myfile
+```
+
+### Image
+#### reduce the size of an image by 50%
+```
+convert -quality 50 DSC_6381.jpg thumb/DSC_6381_thumb.jpg
+```
