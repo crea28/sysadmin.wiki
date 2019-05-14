@@ -111,6 +111,12 @@ mogrify -resize 1024 *.JPG
 mogrify -resize 1024x600! *.JPG 
 ```
 
+#### Create jpg from pdf and reduce for posting on a blog
+```
+convert -density 300 -colorspace RGB $1 $1.jpg
+convert $1.jpg -resize 1024x -quality 75% -density 150 $1.jpg
+```
+
 ### Icinga2 / Icinga2web
 #### Installation
 ```
