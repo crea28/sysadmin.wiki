@@ -105,6 +105,11 @@ sed -i '5 a\  test' myfile
 ```
 convert -quality 50 DSC_6381.jpg thumb/DSC_6381_thumb.jpg
 ```
+#### force resolution
+```
+mogrify -resize 1024 *.JPG
+mogrify -resize 1024x600! *.JPG 
+```
 
 ### Icinga2 / Icinga2web
 #### Installation
@@ -131,4 +136,16 @@ create user
 	- créer l'utilisateur en base de données comme décrit plus haut
 	- créer l'utilisateur dans icinga users.conf
 	- lui donner accès à l'interface web : /etc/icingaweb2/roles.ini
+```
+
+### Encryption
+#### encrypt file
+```
+CRYPTKEY="mykey"
+openssl enc -e -aes-256-cbc -in file -out file -pass pass:${CRYPTKEY}
+```
+
+### Tar
+```
+tar -P -jcf "archive.bz2" "file"
 ```
