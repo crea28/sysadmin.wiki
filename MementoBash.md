@@ -105,3 +105,30 @@ sed -i '5 a\  test' myfile
 ```
 convert -quality 50 DSC_6381.jpg thumb/DSC_6381_thumb.jpg
 ```
+
+### Icinga2 / Icinga2web
+#### Installation
+```
+- installer apache, php et mysql et nagios-nrpe-plugin
+- create database icinga2 ;
+- create database icingaweb2 ;
+- grant all privileges on icingaweb2.* to icinga2@"localhost" identified by "*****" ;
+- grant all privileges on icinga2.* to icinga2@"localhost" identified by "*****" ;
+- aptitude install icinga2 icinga2-bin icinga2-ido-mysql
+- aptitude install icingaweb2
+- usermod -a -G icingaweb2 www-data;
+- mysql icingaweb2 < /usr/share/icingaweb2/etc/schema/mysql.schema.sql
+- openssl passwd -1 "*********"
+- INSERT INTO icingaweb_user (name, active, password_hash) VALUES ('icingaadmin', 1, '$1**********************');
+- icingacli setup token create
+	The newly generated setup token is: 8***********
+	- Go to : http://am-tools-monitoring.allo-media.tech/icingaweb2/setup/
+	- icinga2 feature enable ido-mysql
+	- /etc/init.d/icinga2 restart
+
+
+create user
+	- créer l'utilisateur en base de données comme décrit plus haut
+	- créer l'utilisateur dans icinga users.conf
+	- lui donner accès à l'interface web : /etc/icingaweb2/roles.ini
+```
