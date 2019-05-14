@@ -135,6 +135,7 @@ convert $1.jpg -resize 1024x -quality 75% -density 150 $1.jpg
 	The newly generated setup token is: 8***********
 	- Go to : http://am-tools-monitoring.allo-media.tech/icingaweb2/setup/
 	- icinga2 feature enable ido-mysql
+	- icinga2 feature enable command
 	- /etc/init.d/icinga2 restart
 
 
