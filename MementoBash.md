@@ -154,3 +154,10 @@ tar -P -jcf "archive.bz2" "file"
 ```
 /usr/bin/makepasswd --count=1 --char=16 --crypt-md5 | awk '{print $1}'
 ```
+
+### url time response
+```
+address="www.google.fr"
+latency=`httping -c 1 -l -g ${address} | grep "time=" | awk -F "=" {'print $3'} | awk {'print $1'} ;`
+echo -n "$latency "
+```
