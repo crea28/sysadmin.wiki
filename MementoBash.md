@@ -149,3 +149,8 @@ openssl enc -e -aes-256-cbc -in file -out file -pass pass:${CRYPTKEY}
 ```
 tar -P -jcf "archive.bz2" "file"
 ```
+
+### Generate password
+```
+/usr/bin/makepasswd --count=1 --char=16 --crypt-md5 | awk '{print $1}'
+```
