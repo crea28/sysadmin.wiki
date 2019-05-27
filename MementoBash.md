@@ -168,3 +168,19 @@ address="www.google.fr"
 latency=`httping -c 1 -l -g ${address} | grep "time=" | awk -F "=" {'print $3'} | awk {'print $1'} ;`
 echo -n "$latency "
 ```
+
+### Let's encrypt
+#### Installation 
+```
+mkdir /opt/certbot
+cd /opt/certbot
+wget https://dl.eff.org/certbot-auto
+chmod a+x certbot-auto
+./certbot-auto --install-only
+```
+
+#### Generate Certificate
+```
+cd /opt/eff.org/certbot/venv/bin/
+./certbot certonly --server https://acme-v02.api.letsencrypt.org/directory --manual -d '*.domain.com' -d 'domain.com'
+```
