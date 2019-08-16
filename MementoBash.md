@@ -7,6 +7,15 @@ for elem in ${!array[*]} ; do
 done
 ```
 
+```
+REPO=('array1' 'array2' 'array3');
+
+for repo in "${REPO[@]}"
+do
+	echo ${REPO}
+done
+```
+
 ### Playing with colors
 ```
 # Colors
@@ -183,4 +192,44 @@ chmod a+x certbot-auto
 ```
 cd /opt/eff.org/certbot/venv/bin/
 ./certbot certonly --server https://acme-v02.api.letsencrypt.org/directory --manual -d '*.domain.com' -d 'domain.com'
+```
+
+#### LOOP / CASE
+```
+for x in `ls`
+do
+	echo ${x}
+done
+```
+
+```
+case ${choice} in
+	1)
+		echo "1";
+		;;
+	2)
+		echo "2";
+		;;
+	*)
+		echo "other";
+		;;
+esac
+```
+
+```
+exit=x
+while [ "${exit}" = "x" ]; do
+do
+```
+
+```
+while (true)
+do
+	echo "yes"
+done
+```
+
+#### AWK
+```
+awk '{SUM += $3} END { print SUM}'
 ```
