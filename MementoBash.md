@@ -230,6 +230,25 @@ done
 ```
 
 #### AWK
+##### Count
 ```
 awk '{SUM += $3} END { print SUM}'
+```
+
+#### RASP
+```
+	sudo apt-get update
+	sudo apt-get -y install aptitude
+	sudo aptitude update
+	sudo aptitude safe-upgrade
+	sudo aptitude install -y htop cifs-utils vim
+	sudo reboot
+
+	.bashrc
+		# ADD
+		export LS_OPTIONS='--color=auto'
+
+	.vimrc
+		:syntax on
+		set mouse="a"
 ```
