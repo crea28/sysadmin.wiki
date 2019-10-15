@@ -252,3 +252,10 @@ awk '{SUM += $3} END { print SUM}'
 		:syntax on
 		set mouse="a"
 ```
+
+#### Modify/Increase ulimit for a service (and user /bin/nologin)
+```
+vi /etc/systemd/system/multi-user.target.wants/[servicename].service
+systemctl daemon-reload
+systemctl restart [servicename]
+```
