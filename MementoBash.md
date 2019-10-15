@@ -256,6 +256,7 @@ awk '{SUM += $3} END { print SUM}'
 #### Modify/Increase ulimit for a service (and user /bin/nologin)
 ```
 vi /etc/systemd/system/multi-user.target.wants/[servicename].service
+into [SERVICE] section : LimitNOFILE=50000
 systemctl daemon-reload
 systemctl restart [servicename]
 ```
