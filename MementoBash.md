@@ -265,3 +265,8 @@ systemctl restart [servicename]
 ```
 du -sch .[!.]* * |sort -h
 ```
+
+#### ps
+```
+ps -ylC apache2 --sort:rss
+```
