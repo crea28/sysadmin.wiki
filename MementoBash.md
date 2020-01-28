@@ -260,3 +260,8 @@ into [SERVICE] section : LimitNOFILE=50000
 systemctl daemon-reload
 systemctl restart [servicename]
 ```
+
+#### du hacks
+```
+du -sch .[!.]* * |sort -h
+```
