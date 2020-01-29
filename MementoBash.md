@@ -270,3 +270,58 @@ du -sch .[!.]* * |sort -h
 ```
 ps -ylC apache2 --sort:rss
 ```
+
+
+#### GlusterFS
+we need 2 servers and 1 client
+- glusterfs1
+- glusterfs2
+- glusterfs-client
+
+example : each server owns 20Go (sda) and 50G (sdb1)
+```
+aptitude install -y cryptsetup
+cfdisk /dev/sdb
+pvcreate /dev/sdb1
+vgcreate vg /dev/sdb1
+lvcreate -L 49G -n lvdata vg
+cryptsetup -y --cipher aes-cbc-essiv:sha256 --key-size 256 luksFormat /dev/vg/lvdata
+cryptsetup luksOpen /dev/vg/lvdata glusterfs
+mke2fs -t ext4 -L glusterfs /dev/mapper/glusterfs
+mkdir /glusterfs-file
+mount -v /dev/mapper/glusterfs /glusterfs-file/
+```
+
+after a reboot : 
+```
+cryptsetup luksOpen /dev/vg/lvdata glusterfs
+mount -v /dev/mapper/glusterfs /glusterfs-file/
+```
+
+glusterfs installation and configuration
+
+```
+aptitude install -y glusterfs-server
+
+systemctl start glusterd
+systemctl enable glusterd
+gluster volume create replicated-vol01 replica 2 transport tcp glusterfs1:/glusterfs-file glusterfs2:/glusterfs-file force
+gluster volume start vol01
+```
+
+on client :
+
+```
+apt install glusterfs-client -y
+mkdir -p /mnt/glusterfs
+mount -t glusterfs glusterfs2:/vol01 /mnt/glusterfs #or glusterfs1
+```
+
+glusterfs command : 
+```
+gluster pool list
+gluster peer status
+gluster volume heal replicated-vol01 info
+gluster volume reset-brick replicated-vol01 glusterfs2:/glusterfs-file start
+gluster volume sync glusterfs1:/glusterfs-file replicated-vol01
+```
