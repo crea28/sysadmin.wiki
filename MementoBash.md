@@ -325,3 +325,16 @@ gluster volume heal replicated-vol01 info
 gluster volume reset-brick replicated-vol01 glusterfs2:/glusterfs-file start
 gluster volume sync glusterfs1:/glusterfs-file replicated-vol01
 ```
+
+if one server fails : 
+```
+reboot
+systemctl stop glusterd
+cryptsetup luksOpen /dev/vg/lvdata glusterfs
+mount -v /dev/mapper/glusterfs /glusterfs-file/
+systemctl start glusterd
+```
+and check with : 
+```
+gluster volume heal replicated-vol01 info
+```
