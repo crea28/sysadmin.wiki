@@ -355,3 +355,16 @@ echo "blacklist floppy" > /etc/modprobe.d/blacklist-floppy.conf
 rmmod floppy
 sudo update-initramfs -u
 ```
+
+### Rabbitmq
+set value into production server
+
+```
+sudo -i
+rabbitmqctl eval 'application:get_env(rabbit, heartbeat).'
+{ok,60}
+rabbitmqctl eval 'application:set_env(rabbit, heartbeat, 1800).'
+ok
+rabbitmqctl eval 'application:get_env(rabbit, heartbeat).'
+{ok,1800}
+```
