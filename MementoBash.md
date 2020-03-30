@@ -284,7 +284,7 @@ aptitude install -y cryptsetup
 cfdisk /dev/sdb
 pvcreate /dev/sdb1
 vgcreate vg /dev/sdb1
-lvcreate -L 49G -n lvdata vg
+lvcreate -L 49G -n lvdata vg  -- works with 21T
 cryptsetup -y --cipher aes-cbc-essiv:sha256 --key-size 256 luksFormat /dev/vg/lvdata
 cryptsetup luksOpen /dev/vg/lvdata glusterfs
 mke2fs -t ext4 -L glusterfs /dev/mapper/glusterfs
@@ -367,4 +367,33 @@ rabbitmqctl eval 'application:set_env(rabbit, heartbeat, 1800).'
 ok
 rabbitmqctl eval 'application:get_env(rabbit, heartbeat).'
 {ok,1800}
+```
+
+### Create logical RAID (software)
+
+2 disk with / and swap partition
+create a RAID 0 with 4 disques
+
+```
+Disk /dev/sda: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
+Disk /dev/sdb: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
+Disk /dev/sdc: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
+Disk /dev/sdd: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
+
+Device     Start         End     Sectors  Size Type
+/dev/sda1   2048 11721045134 11721043087  5,5T Linux filesystem
+
+
+cfdisk /dev/sdc pour créer sdc1, etc ... 
+mdadm --create /dev/md1 --level=0 --raid-devices=4 /dev/sda1 /dev/sdb1 /dev/sdc1 /dev/sdd1
+
+root@tpl:~# modprobe raid0
+root@tpl:~# modprobe md
+
+mdadm --detail /dev/md1 to check
+mkfs.ext4 /dev/md0
+mkdir -p /data
+/etc/fstab : 	
+/dev/md1        /data   ext4    defaults        0       0
+
 ```
