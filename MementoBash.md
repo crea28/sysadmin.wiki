@@ -338,3 +338,20 @@ and check with :
 ```
 gluster volume heal replicated-vol01 info
 ```
+
+### floppy: error 10 while reading block 0
+
+if you see this into logs : 
+
+```
+
+kernel: [94077.330725] floppy: error 10 while reading block 0
+kernel: [94241.009510] print_req_error: I/O error, dev fd0, sector 0
+```
+
+do : 
+```
+echo "blacklist floppy" > /etc/modprobe.d/blacklist-floppy.conf
+rmmod floppy
+sudo update-initramfs -u
+```
