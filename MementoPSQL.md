@@ -22,7 +22,7 @@ postgres=#\du
 
 - Show database size
 ```
-SELECT pg_size_pretty(pg_database_size('mastercall_web2call'));
+SELECT pg_size_pretty(pg_database_size('my_database'));
 ```
 
 - Show table size
