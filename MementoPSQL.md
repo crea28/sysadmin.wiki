@@ -25,6 +25,11 @@ postgres=#\du
 SELECT pg_size_pretty(pg_database_size('my_database'));
 ```
 
+- Show all database and size
+```
+SELECT pg_database.datname,pg_size_pretty(pg_database_size(pg_database.datname)) AS size FROM pg_database;
+```
+
 - Show table size
 ```
 SELECT pg_size_pretty(pg_relation_size('my_table'));
