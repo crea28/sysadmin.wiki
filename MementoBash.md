@@ -88,6 +88,9 @@ grep -F "[" hosts | sed -e 's/\[//g' | sed -e 's/\]//g'
 > toto
 tata
 
+#### find files created between two dates
+> find . -type f -newermt "2014-10-08 10:17:00" ! -newermt "2014-10-08 10:53:00"
+
 ### Network
 #### find public ip
 ```
