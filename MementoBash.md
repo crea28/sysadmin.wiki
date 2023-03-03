@@ -274,6 +274,15 @@ du -sch .[!.]* * |sort -h
 ps -ylC apache2 --sort:rss
 ```
 
+##### Processes consuming the most memory
+```
+    ps -eo pmem,pcpu,pid,args | tail -n +2 | sort -rnk 1 | head
+```
+
+##### Most CPU-intensive processes
+```
+    ps -eo pmem,pcpu,pid,args | tail -n +2 | sort -rnk 2 | head
+```
 
 #### GlusterFS
 we need 2 servers and 1 client
