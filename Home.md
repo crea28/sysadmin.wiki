@@ -6,12 +6,11 @@ You can find here my personal wiki where the main useful information, orders, li
 # Memento / Sheet cheats
 |Subject|Link|
 |--|--|
-|Bash|[MementoBash](MementoBash.md)|
-|Docker|[MementoDocker](MementoDocker.md)|
-|KVM|[MementoKVM](MementoKVM.md)|
-|MySQL|[MementoMySQL](MementoMySQL.md)|
-|PostgreSQL|[MementoPostgreSQL](MementoPostgreSQL.md)|
-|Tar|[MementoTar](MementoTar.md)|
+|Bash|[MementoBash](https://github.com/crea28/sysadmin/wiki/MementoBash)|
+|Docker|[MementoDocker]([MementoDocker.md](https://github.com/crea28/sysadmin/wiki/MementoDocker))|
+|MySQL|[MementoMySQL]([MementoMySQL.md](https://github.com/crea28/sysadmin/wiki/MementoMySQL))|
+|PostgreSQL|[MementoPostgreSQL]([MementoPostgreSQL.md](https://github.com/crea28/sysadmin/wiki/MementoPSQL))|
+|Tar|[MementoTar]([MementoTar.md](https://github.com/crea28/sysadmin/wiki/MementoTar))|
 
 # Security tools
 ## :warning: Disclaimer :warning:
