@@ -7,10 +7,10 @@ You can find here my personal wiki where the main useful information, orders, li
 |Subject|Link|
 |--|--|
 |Bash|[MementoBash](https://github.com/crea28/sysadmin/wiki/MementoBash)|
-|Docker|[MementoDocker]([MementoDocker.md](https://github.com/crea28/sysadmin/wiki/MementoDocker))|
-|MySQL|[MementoMySQL]([MementoMySQL.md](https://github.com/crea28/sysadmin/wiki/MementoMySQL))|
-|PostgreSQL|[MementoPostgreSQL]([MementoPostgreSQL.md](https://github.com/crea28/sysadmin/wiki/MementoPSQL))|
-|Tar|[MementoTar]([MementoTar.md](https://github.com/crea28/sysadmin/wiki/MementoTar))|
+|Docker|[MementoDocker](https://github.com/crea28/sysadmin/wiki/MementoDocker)|
+|MySQL|[MementoMySQL](https://github.com/crea28/sysadmin/wiki/MementoMySQL)|
+|PostgreSQL|[MementoPostgreSQL](https://github.com/crea28/sysadmin/wiki/MementoPSQL)|
+|Tar|[MementoTar](https://github.com/crea28/sysadmin/wiki/MementoTar)|
 
 # Security tools
 ## :warning: Disclaimer :warning:
