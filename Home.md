@@ -89,6 +89,15 @@ Metasploit can be used for various types of penetration testing, including netwo
 
 ### Installation
 
+According to the [official documentation](https://docs.metasploit.com/docs/using-metasploit/getting-started/nightly-installers.html) : 
+
+> curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall
+
+> chmod 755 msfinstall
+
+> ./msfinstall
+
+
 ## Hydra
 ### Introduction
 
