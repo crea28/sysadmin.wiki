@@ -1,40 +1,18 @@
-#### search a docker image
-```
-docker search debian
-```
 
-#### get a docker image
-```
-docker pull ubuntu
-docker pull "armhf/debian"
-```
-
-#### list all docker images (locally)
-```
-docker images
-```
-
-#### delete a docker image (locally)
-```
-docker rmi ubuntu
-docker rmi {container id}
-```
-
-#### delete all docker images (locally)
-```
-docker rmi $(docker images -q)
-```
-
-#### delete all docker running containers
-```
-docker rm $(docker ps -a -q)
-```
-
-#### check which container running
-```
-docker ps
-docker ps -a #all containers
-```
+|Command|Description|
+|--|--|
+|docker search __image__|search a docker image called __image__|
+|docker pull __image__|get a docker image called __image__|
+|docker images|list all docker images (locally)|
+|docker rmi __ubuntu__|delete a local docker image __ubuntu__
+|docker rmi __container id__|delete a local docker image with __container_id__|
+|docker rmi $(docker images -q)|delete all local docker images|
+|docker rm $(docker ps -a -q)|delete all docker running containers|
+|docker ps|list all running containers|
+|docker ps -a|list all containers|
+|docker attach __container_id__|attach a container|
+|CTRL+P and CTRL+Q|detach from a container|
+|docker system prune (-a)|clean docker images|
 
 #### run a docker image and execute an action
 ```
@@ -44,17 +22,6 @@ docker run {image_name} /bin/echo Hello World
 #### run a docker image and get a cmd line access
 ```
 docker run -d -t -i {image_name} /bin/bash
-```
-
-#### attach an instance
-```
-docker ps # find the container id
-docker attach {container id}
-```
-
-#### detach an instance (still up)
-```
-CTRL+P and CTRL+Q
 ```
 
 #### create a docker image
