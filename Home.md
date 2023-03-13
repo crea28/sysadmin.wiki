@@ -150,3 +150,8 @@ Here is a list of options that you can use :
 
 ## External Resources
 - [Wordlists - Rock You](https://github.com/teamstealthsec/wordlists) : the archive contains 14,341,564 unique passwords
+- [CSP Validator Tool](https://cspvalidator.org/#url=https://cspvalidator.org/)
+- [Security Header Tool Check](https://securityheaders.com/)
+
+## Todo
+- [Check CrowdSec](https://github.com/crowdsecurity/crowdsec)
