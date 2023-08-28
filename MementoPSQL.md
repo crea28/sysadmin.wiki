@@ -61,3 +61,8 @@ select now() - pg_last_xact_replay_timestamp() AS replication_delay;
 ```
 pg_basebackup -D ${path} -h ${ip_of_master} -U ${user} -W -P
 ```
+
+- Show the old queries (more than x days)
+```
+select datname, backend_start from pg_stat_activity where (NOW() - pg_stat_activity.query_start) > INTERVAL '2 days' ; 
+```

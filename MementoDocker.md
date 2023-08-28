@@ -1,3 +1,5 @@
+# Memento Docker
+
 
 |Command|Description|
 |--|--|
@@ -6,7 +8,7 @@
 |docker images|list all docker images (locally)|
 |docker rmi __ubuntu__|delete a local docker image __ubuntu__
 |docker rmi __container id__|delete a local docker image with __container_id__|
-|docker rmi $(docker images -q)|delete all local docker images|
+|docker rmi $(docker images -aq)|delete all local docker images|
 |docker rm $(docker ps -a -q)|delete all docker running containers|
 |docker ps|list all running containers|
 |docker ps -a|list all containers|
@@ -48,4 +50,16 @@ docker run -d -p 4000:80 -v /home/remy/test:/test -it {image_name}
 #### df for docker
 ```
 docker system df
+```
+
+## Custom DNS
+If you want to add custom dns servers : 
+- Main docker configuration, add this to __/etc/docker/daemon.json__
+```
+"dns-opts": ["ip"]
+```
+- Into a docker-compose file :
+```
+dns: 
+    - 192.168.1.1
 ```

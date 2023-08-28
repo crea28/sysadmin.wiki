@@ -91,6 +91,10 @@ tata
 #### find files created between two dates
 > find . -type f -newermt "2014-10-08 10:17:00" ! -newermt "2014-10-08 10:53:00"
 
+#### find with exclude dir
+> find . -name "***" -not -path "/mnt/dir"
+
+
 ### Network
 #### find public ip
 ```
