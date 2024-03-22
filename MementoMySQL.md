@@ -1,3 +1,6 @@
+### Tools
+- [MysqlTuner](https://github.com/major/MySQLTuner-perl)
+
 ### List Databases size
 ```
 SELECT table_schema, round(sum(data_length+index_length)/1024/1024,4) AS "Size M" FROM information_schema.tables GROUP BY table_schema;

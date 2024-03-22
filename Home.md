@@ -147,6 +147,12 @@ Here is a list of options that you can use :
 |-4 / -6|Use ipv4 or ipv6|
 
 
+## WPScan
+### How to use wpscan
+
+```
+docker run -it --rm wpscanteam/wpscan --url URL --detection-mode aggressive
+```
 
 ## External Resources
 - [Wordlists - Rock You](https://github.com/teamstealthsec/wordlists) : the archive contains 14,341,564 unique passwords

@@ -66,3 +66,16 @@ pg_basebackup -D ${path} -h ${ip_of_master} -U ${user} -W -P
 ```
 select datname, backend_start from pg_stat_activity where (NOW() - pg_stat_activity.query_start) > INTERVAL '2 days' ; 
 ```
+
+- Listing all databases
+```
+# psql -qt -c "select datname from pg_database;" | egrep -v 'template0|template1|postgres'
+for database in `cd /tmp && su postgres -c "echo \"SELECT datname FROM pg_database;\" | psql | tail -n +3 | head -n -2 | egrep -v 'template0|template1|postgres'"`
+do
+done
+```
+
+- Listing all tables and do a select count(*)
+```
+for i in `psql -q -t -c "\c DATABASE_NAME" -c "\dt" | awk '{print $3}'`; do psql -U postgres -c '\c DATABASE_NAME' -c "select count(*) from $i ;" ; done
+```
