@@ -79,3 +79,8 @@ done
 ```
 for i in `psql -q -t -c "\c DATABASE_NAME" -c "\dt" | awk '{print $3}'`; do psql -U postgres -c '\c DATABASE_NAME' -c "select count(*) from $i ;" ; done
 ```
+
+- Show activy by database
+```
+SELECT datname, COUNT(datid) FROM pg_stat_activity GROUP BY datname;
+```
