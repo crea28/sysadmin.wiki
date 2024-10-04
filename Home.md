@@ -7,6 +7,7 @@ You can find here my personal wiki where the main useful information, orders, li
 |Subject|Link|
 |--|--|
 |Bash|[MementoBash](https://github.com/crea28/sysadmin/wiki/MementoBash)|
+|GNU-Debian|[MementoDebian](https://github.com/crea28/sysadmin/wiki/MementoDebian)|
 |Docker|[MementoDocker](https://github.com/crea28/sysadmin/wiki/MementoDocker)|
 |MySQL|[MementoMySQL](https://github.com/crea28/sysadmin/wiki/MementoMySQL)|
 |PostgreSQL|[MementoPostgreSQL](https://github.com/crea28/sysadmin/wiki/MementoPSQL)|
@@ -118,12 +119,12 @@ The syntax of Hydra is pretty simple. The server used is hosted at 192.168.1.22.
 
 The command try to test the credentials for SSH : 
 
-> hydra -l remy -p babayaga 192.168.1.22 ssh
+> hydra -l monuser -p babayaga 192.168.1.22 ssh
 
 Here the result : 
 ```
 [DATA] attacking ssh://192.168.1.22:22/
-[22][ssh] host: 192.168.1.22   login: remy   password: babayaga
+[22][ssh] host: 192.168.1.22   login: monuser   password: babayaga
 1 of 1 target successfully completed, 1 valid password found
 ```
 Pretty fun isn't it ?

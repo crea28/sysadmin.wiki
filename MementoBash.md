@@ -1,3 +1,70 @@
+# Memento BASH
+
+## Datasheet
+
+# Bash Programming Cheat Sheet
+
+| Command | Description |
+|---------|-------------|
+| #!/bin/bash | Specify the script interpreter as Bash |
+| echo "Hello, World!" | Print a message to the console |
+| VARIABLE_NAME="value" | Declare and assign a variable (no spaces around =) |
+| echo $VARIABLE_NAME | Access the value of a variable |
+| read variable_name | Get user input and store it in a variable |
+| if [ condition ]; then ... fi | Basic if statement syntax |
+| if [ "$a" -eq "$b" ]; then ... fi | Check if two numbers are equal (-eq) |
+| if [ "$a" == "$b" ]; then ... fi | Check if two strings are equal (==) |
+| if [ "$a" != "$b" ]; then ... fi | Check if two strings are not equal (!=) |
+| elif [ condition ]; then ... fi | Else-if in conditional statement |
+| else ... fi | Else statement |
+| for i in {1..5}; do ... done | Basic for loop (numbers from 1 to 5) |
+| for i in $(seq 1 5); do ... done | For loop using seq command |
+| while [ condition ]; do ... done | Basic while loop |
+| break | Exit a loop early |
+| continue | Skip the rest of the current iteration in a loop |
+| function name() { ... } | Define a function |
+| name | Call a function |
+| $# | Get the number of arguments passed to a script |
+| $0 | Get the name of the script |
+| $1, $2, ... | Access script arguments by position ($1 is the first argument) |
+| $@ | Access all script arguments as a list |
+| $? | Get the exit status of the last command |
+| exit 0 | Exit the script with a status code (0 is success) |
+| sleep <seconds> | Pause script execution for specified seconds |
+| cat file.txt | Display the content of a file |
+| > file.txt | Redirect output to a file (overwrite) |
+| >> file.txt | Append output to a file |
+| < file.txt | Use a file as input to a command |
+| | | Pipe the output of one command as input to another |
+| ls -l | List files with details |
+| grep "pattern" file.txt | Search for a pattern in a file |
+| chmod +x script.sh | Make a script executable |
+| #!/bin/bash -e | Exit immediately if a command exits with a non-zero status (set -e) |
+| #!/bin/bash -x | Print each command before executing it (for debugging) |
+| $(command) | Command substitution (store output of a command in a variable) |
+|  command  | Alternative command substitution syntax (backticks) |
+| && | Run the next command only if the previous one succeeds |
+| || | Run the next command only if the previous one fails |
+| find . -name "*.txt" | Find files in the current directory matching a pattern |
+| wc -l file.txt | Count the number of lines in a file |
+| touch file.txt | Create an empty file (or update timestamp if it exists) |
+| rm file.txt | Remove a file |
+| cp source.txt dest.txt | Copy a file |
+| mv oldname.txt newname.txt | Move or rename a file |
+| tar -czvf archive.tar.gz /path/to/dir | Create a compressed archive |
+| tar -xzvf archive.tar.gz | Extract a compressed archive |
+| ps aux | List running processes |
+| kill <PID> | Terminate a process by PID |
+| ping google.com | Test network connectivity |
+| df -h | Show disk space usage |
+| du -sh /path/to/dir | Show the size of a directory |
+| alias ll="ls -la" | Create a command alias (ll for ls -la) |
+| unalias ll | Remove an alias |
+| crontab -e | Edit the cron jobs for scheduling commands |
+| date | Print the current date and time |
+
+
+
 ### Playing with Bash
 ```
 array=( "test 1" "test2 2");
@@ -94,6 +161,8 @@ tata
 #### find with exclude dir
 > find . -name "***" -not -path "/mnt/dir"
 
+#### find delete files older than 30 days
+> find . -type f -mtime +30 -exec rm {} \;
 
 ### Network
 #### find public ip
