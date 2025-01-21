@@ -477,3 +477,10 @@ mkdir -p /data
 /dev/md1        /data   ext4    defaults        0       0
 
 ```
+
+### Convert an audio file in mp3
+
+```
+ffmpeg -i test.wav -acodec mp3 test.mp3
+ffmpeg -i test.wav -acodec mp3 -ab 64k test.mp3  # Bitrate : 64k
+```
