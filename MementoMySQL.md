@@ -76,3 +76,8 @@ show slave status \G;
 ```
 
 Analyze the error from "show slave status \G;" output and fix it
+
+### List all databases and count the number of tables
+```
+SELECT SCHEMA_NAME AS DATABASE_NAME, COUNT(TABLE_NAME) AS NUMBER_OF_TABLES FROM INFORMATION_SCHEMA.SCHEMATA LEFT JOIN INFORMATION_SCHEMA.TABLES ON SCHEMATA.SCHEMA_NAME = TABLES.TABLE_SCHEMA GROUP BY SCHEMA_NAME ORDER BY DATABASE_NAME;
+```
