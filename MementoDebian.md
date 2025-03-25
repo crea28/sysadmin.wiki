@@ -59,3 +59,9 @@ lsb_release -a # to check, also cat /etc/debian_version
 - Find and delete/purge old packages
 > dpkg -l | grep "^rc"
 > apt-get remove --purge $(dpkg -l | awk '/^rc/{print $2}')
+
+### Journal Log
+- Purge log journal 
+> journalctl --disk-usage
+> journalctl --rotate # Force rotation
+> journalctl --vacuum-size=8M
