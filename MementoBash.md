@@ -484,3 +484,21 @@ mkdir -p /data
 ffmpeg -i test.wav -acodec mp3 test.mp3
 ffmpeg -i test.wav -acodec mp3 -ab 64k test.mp3  # Bitrate : 64k
 ```
+
+### HAPROXY
+
+Specific search by IP (count)
+
+```
+awk '
+{
+    req = ""; srv = ""; code = "";
+    if (match($0, /haproxy_httpRequest="[^"]*"/)) req = substr($0, RSTART, RLENGTH);
+    if (match($0, /haproxy_serverName="[^"]*"/)) srv = substr($0, RSTART, RLENGTH);
+    if (match($0, /haproxy_statusCode="[^"]*"/)) code = substr($0, RSTART, RLENGTH);
+    if (req != "" && srv != "" && code != "") count[req " " srv " " code]++;
+}
+END {
+    for (i in count) print count[i], i;
+}' log | sort -nr
+```
