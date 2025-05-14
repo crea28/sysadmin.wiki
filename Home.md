@@ -162,3 +162,21 @@ docker run -it --rm wpscanteam/wpscan --url URL --detection-mode aggressive
 
 ## Todo
 - [Check CrowdSec](https://github.com/crowdsecurity/crowdsec)
+
+
+# Other tools
+## dperf (Disk Performance)
+### How to use
+> wget https://github.com/minio/dperf/releases/latest/download/dperf-linux-amd64
+
+and
+
+> sudo ./dperf-linux-amd64 /mnt/disk_1
+```
+┌────────────┬───────────┐
+│ TotalWRITE │ TotalREAD │
+│ 691 MiB/s  │ 533 MiB/s │
+└────────────┴───────────┘
+```
+
+> sudo ./dperf-linux-amd64 --help
