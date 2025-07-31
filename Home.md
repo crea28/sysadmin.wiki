@@ -19,6 +19,13 @@ You can find here my personal wiki where the main useful information, orders, li
 
 Attempting to exploit vulnerabilities on production systems or systems that you do not have permission to test can result in criminal and civil liability, as well as damage to critical infrastructure or data.
 
+Security Tools list : 
+- [OpenVas](#openVas-installation)
+- [NMAP](#nmap)
+- [Hydra](#hydra)
+- [Metasploit](#metaploit)
+- [WPScan](#wpscan)
+
 
 ## OpenVas Installation
 ### Introduction
@@ -147,12 +154,16 @@ Here is a list of options that you can use :
 |-v / -V / -d |Verbose/Debug mode|
 |-4 / -6|Use ipv4 or ipv6|
 
-
 ## WPScan
+### Introduction
+
+WPScan is a security scanner specifically designed to identify vulnerabilities in WordPress websites. It helps security professionals and website administrators detect issues such as outdated plugins, weak passwords, misconfigurations, and known vulnerabilities in WordPress core, themes, and plugins. WPScan uses a comprehensive vulnerability database and is commonly used for both proactive security assessments and penetration testing. It's a command-line tool.
+
 ### How to use wpscan
 
 ```
-docker run -it --rm wpscanteam/wpscan --url URL --detection-mode aggressive
+sudo docker run -it --rm wpscanteam/wpscan --url MY_URL --detection-mode aggressive
+sudo docker run -it --rm wpscanteam/wpscan --url MY_URL --enumerate vp --enumerate t --enumerate u --plugins-detection aggressive
 ```
 
 ## External Resources
