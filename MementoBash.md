@@ -502,3 +502,12 @@ END {
     for (i in count) print count[i], i;
 }' log | sort -nr
 ```
+
+
+# Disk NTFS (dmesg log)
+> [] ntfs3: sdb2: It is recommened to use chkdsk.
+[] ntfs3: sdb2: volume is dirty and "force" flag is not set!
+
+To repair : 
+> ntfsfix /dev/sdb2
+> ntfsfix -d /dev/sdb2
