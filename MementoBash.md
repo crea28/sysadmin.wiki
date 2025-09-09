@@ -185,6 +185,11 @@ pico2wave -l fr-FR -w test.wav "$`cat test.txt`"
 sed -i '5 a\  test' myfile
 ```
 
+#### (VIm) delete all empty characters
+```
+%s/^\s*//g
+```
+
 ### Image
 #### reduce the size of an image by 50%
 ```
