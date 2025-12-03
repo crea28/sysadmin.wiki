@@ -38,8 +38,6 @@
 | CREATE TRIGGER trigger_name BEFORE INSERT ON table_name FOR EACH ROW BEGIN -- Trigger body END; | Create a trigger |
 | CREATE FUNCTION function_name RETURNS return_type BEGIN -- Function body END; | Create a function |
 
-
-
 ### Tools
 - [MysqlTuner](https://github.com/major/MySQLTuner-perl)
 
@@ -77,9 +75,7 @@ show slave status \G;
 Analyze the error from "show slave status \G;" output and fix it
 
 ### List all databases and count the number of tables
-```
-SELECT SCHEMA_NAME AS DATABASE_NAME, COUNT(TABLE_NAME) AS NUMBER_OF_TABLES FROM INFORMATION_SCHEMA.SCHEMATA LEFT JOIN INFORMATION_SCHEMA.TABLES ON SCHEMATA.SCHEMA_NAME = TABLES.TABLE_SCHEMA GROUP BY SCHEMA_NAME ORDER BY DATABASE_NAME;
-```
+> SELECT SCHEMA_NAME AS DATABASE_NAME, COUNT(TABLE_NAME) AS NUMBER_OF_TABLES FROM INFORMATION_SCHEMA.SCHEMATA LEFT JOIN INFORMATION_SCHEMA.TABLES ON SCHEMATA.SCHEMA_NAME = TABLES.TABLE_SCHEMA GROUP BY SCHEMA_NAME ORDER BY DATABASE_NAME;
 
 ### Purge binary logs
 > SHOW BINARY LOGS ; 
@@ -87,3 +83,17 @@ SELECT SCHEMA_NAME AS DATABASE_NAME, COUNT(TABLE_NAME) AS NUMBER_OF_TABLES FROM 
 > PURGE BINARY LOGS BEFORE '2025-01-01 01:00:00';
 
 > PURGE BINARY LOGS TO 'mysql-bin.005775';
+
+### Dump specific "time" datas
+> mysqldump --single-transaction --events --databases MY_DATABASE --tables MY_TABLE --where="MY_FIELD like 'DATE%'"
+
+### Print dates and select count
+> select DATE_FORMAT(MY_FIELD,'%Y-%m-%d'), count(*) from MY_TABLE where `MY_FIELD` > 'DATE' group by 1;
+
+### Extract a binlog file
+
+> mysqlbinlog mysql-bin.000001 --base64-output=DECODE-ROWS --verbose > mysql-bin.000001.sql
+
+### Replay a binlog file 
+
+> mysqlbinlog mysql-bin.000001 | mysql --force
