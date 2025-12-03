@@ -30,7 +30,6 @@
 | SELECT * FROM table1 INNER JOIN table2 ON table1.column = table2.column; | Join two tables |
 | CREATE VIEW view_name AS SELECT name, age FROM table_name WHERE age > 30; | Create a view |
 | DROP VIEW view_name; | Drop a view |
-| DELIMITER $$ CREATE PROCEDURE procedure_name() BEGIN -- Procedure body END $$ DELIMITER ; | Create a stored procedure |
 | SHOW COLUMNS FROM table_name; | Show the schema of a table |
 | EXIT; | Exit the MySQL/MariaDB shell |
 | HELP <sql_command>; | Get help on a specific command in MySQL/MariaDB |
@@ -83,4 +82,6 @@ SELECT SCHEMA_NAME AS DATABASE_NAME, COUNT(TABLE_NAME) AS NUMBER_OF_TABLES FROM 
 ```
 
 ### Purge binary logs
+> SHOW BINARY LOGS ; 
 > PURGE BINARY LOGS BEFORE '2025-01-01 01:00:00';
+> PURGE BINARY LOGS TO 'mysql-bin.005775';
