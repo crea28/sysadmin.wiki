@@ -2,8 +2,6 @@
 
 ## Datasheet
 
-# Bash Programming Cheat Sheet
-
 | Command | Description |
 |---------|-------------|
 | #!/bin/bash | Specify the script interpreter as Bash |
@@ -64,8 +62,7 @@
 | date | Print the current date and time |
 
 
-
-### Playing with Bash
+## Examples
 ```
 array=( "test 1" "test2 2");
 
@@ -105,10 +102,7 @@ cat file.html | mail -a "MIME-Version: 1.0" -a "Content-Type : text/html" -s "Ra
 ```
 
 ### Others
-* Generate a MAC address
-```
-echo "DE:AD:BE:EF:$(dd if=/dev/urandom count=1 2>/dev/null | md5sum | sed 's/^\(..\)\(..\)\(..\)\(..\).*$/\1:\2/')"
-```
+
 * Create a screencast
 ```
 ffmpeg -f x11grab -y -r 25 -s 1920x1080 -i :0.0 -vcodec libx264 screencast.avi
@@ -207,75 +201,9 @@ convert -density 300 -colorspace RGB $1 $1.jpg
 convert $1.jpg -resize 1024x -quality 75% -density 150 $1.jpg
 ```
 
-### Icinga2 / Icinga2web
-#### Installation
-```
-- installer apache, php et mysql et nagios-nrpe-plugin
-- create database icinga2 ;
-- create database icingaweb2 ;
-- grant all privileges on icingaweb2.* to icinga2@"localhost" identified by "*****" ;
-- grant all privileges on icinga2.* to icinga2@"localhost" identified by "*****" ;
-- aptitude install icinga2 icinga2-bin icinga2-ido-mysql
-- aptitude install icingaweb2
-- usermod -a -G icingaweb2 www-data;
-- mysql icingaweb2 < /usr/share/icingaweb2/etc/schema/mysql.schema.sql
-- openssl passwd -1 "*********"
-- INSERT INTO icingaweb_user (name, active, password_hash) VALUES ('icingaadmin', 1, '$1**********************');
-- icingacli setup token create
-	The newly generated setup token is: 8***********
-	- Go to : http://am-tools-monitoring.allo-media.tech/icingaweb2/setup/
-	- icinga2 feature enable ido-mysql
-	- icinga2 feature enable command
-	- /etc/init.d/icinga2 restart
-
-
-create user
-	- créer l'utilisateur en base de données comme décrit plus haut
-	- créer l'utilisateur dans icinga users.conf
-	- lui donner accès à l'interface web : /etc/icingaweb2/roles.ini
-```
-
-### Encryption
-#### encrypt file
-```
-CRYPTKEY="mykey"
-openssl enc -e -aes-256-cbc -in file -out file -pass pass:${CRYPTKEY}
-```
-
 ### Generate password
 ```
 /usr/bin/makepasswd --count=1 --char=16 --crypt-md5 | awk '{print $1}'
-```
-
-### url time response
-```
-address="www.google.fr"
-latency=`httping -c 1 -l -g ${address} | grep "time=" | awk -F "=" {'print $3'} | awk {'print $1'} ;`
-echo -n "$latency "
-```
-
-### Let's encrypt
-#### Installation 
-```
-mkdir /opt/certbot
-cd /opt/certbot
-wget https://dl.eff.org/certbot-auto
-chmod a+x certbot-auto
-./certbot-auto --install-only
-```
-
-#### Generate Certificate
-```
-cd /opt/eff.org/certbot/venv/bin/
-./certbot certonly --server https://acme-v02.api.letsencrypt.org/directory --manual -d '*.domain.com' -d 'domain.com'
-```
-
-#### LOOP / CASE
-```
-for x in `ls`
-do
-	echo ${x}
-done
 ```
 
 ```
@@ -310,209 +238,3 @@ done
 ```
 awk '{SUM += $3} END { print SUM}'
 ```
-
-#### RASP
-```
-	sudo apt-get update
-	sudo apt-get -y install aptitude
-	sudo aptitude update
-	sudo aptitude safe-upgrade
-	sudo aptitude install -y htop cifs-utils vim
-	sudo reboot
-
-	.bashrc
-		# ADD
-		export LS_OPTIONS='--color=auto'
-
-	.vimrc
-		:syntax on
-		set mouse="a"
-```
-
-#### Modify/Increase ulimit for a service (and user /bin/nologin)
-```
-vi /etc/systemd/system/multi-user.target.wants/[servicename].service
-into [SERVICE] section : LimitNOFILE=50000
-systemctl daemon-reload
-systemctl restart [servicename]
-```
-
-#### du hacks
-```
-du -sch .[!.]* * |sort -h
-```
-
-#### ps
-```
-ps -ylC apache2 --sort:rss
-```
-
-##### Processes consuming the most memory
-```
-    ps -eo pmem,pcpu,pid,args | tail -n +2 | sort -rnk 1 | head
-```
-
-##### Most CPU-intensive processes
-```
-    ps -eo pmem,pcpu,pid,args | tail -n +2 | sort -rnk 2 | head
-```
-
-#### GlusterFS
-we need 2 servers and 1 client
-- glusterfs1
-- glusterfs2
-- glusterfs-client
-
-example : each server owns 20Go (sda) and 50G (sdb1)
-```
-aptitude install -y cryptsetup
-cfdisk /dev/sdb
-pvcreate /dev/sdb1
-vgcreate vg /dev/sdb1
-lvcreate -L 49G -n lvdata vg  -- works with 21T
-cryptsetup -y --cipher aes-cbc-essiv:sha256 --key-size 256 luksFormat /dev/vg/lvdata
-cryptsetup luksOpen /dev/vg/lvdata glusterfs
-mke2fs -t ext4 -L glusterfs /dev/mapper/glusterfs
-mkdir /glusterfs-file
-mount -v /dev/mapper/glusterfs /glusterfs-file/
-```
-
-after a reboot : 
-```
-cryptsetup luksOpen /dev/vg/lvdata glusterfs
-mount -v /dev/mapper/glusterfs /glusterfs-file/
-```
-
-glusterfs installation and configuration
-
-```
-aptitude install -y glusterfs-server
-
-systemctl start glusterd
-systemctl enable glusterd
-gluster volume create replicated-vol01 replica 2 transport tcp glusterfs1:/glusterfs-file glusterfs2:/glusterfs-file force
-gluster volume start vol01
-```
-
-on client :
-
-```
-apt install glusterfs-client -y
-mkdir -p /mnt/glusterfs
-mount -t glusterfs glusterfs2:/vol01 /mnt/glusterfs #or glusterfs1
-```
-
-glusterfs command : 
-```
-gluster pool list
-gluster peer status
-gluster volume heal replicated-vol01 info
-gluster volume reset-brick replicated-vol01 glusterfs2:/glusterfs-file start
-gluster volume sync glusterfs1:/glusterfs-file replicated-vol01
-```
-
-if one server fails : 
-```
-reboot
-systemctl stop glusterd
-cryptsetup luksOpen /dev/vg/lvdata glusterfs
-mount -v /dev/mapper/glusterfs /glusterfs-file/
-systemctl start glusterd
-```
-and check with : 
-```
-gluster volume heal replicated-vol01 info
-```
-
-### floppy: error 10 while reading block 0
-
-if you see this into logs : 
-
-```
-
-kernel: [94077.330725] floppy: error 10 while reading block 0
-kernel: [94241.009510] print_req_error: I/O error, dev fd0, sector 0
-```
-
-do : 
-```
-echo "blacklist floppy" > /etc/modprobe.d/blacklist-floppy.conf
-rmmod floppy
-sudo update-initramfs -u
-```
-
-### Rabbitmq
-set value into production server
-
-```
-sudo -i
-rabbitmqctl eval 'application:get_env(rabbit, heartbeat).'
-{ok,60}
-rabbitmqctl eval 'application:set_env(rabbit, heartbeat, 1800).'
-ok
-rabbitmqctl eval 'application:get_env(rabbit, heartbeat).'
-{ok,1800}
-```
-
-### Create logical RAID (software)
-
-2 disk with / and swap partition
-create a RAID 0 with 4 disques
-
-```
-Disk /dev/sda: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
-Disk /dev/sdb: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
-Disk /dev/sdc: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
-Disk /dev/sdd: 5,5 TiB, 6001175126016 bytes, 11721045168 sectors
-
-Device     Start         End     Sectors  Size Type
-/dev/sda1   2048 11721045134 11721043087  5,5T Linux filesystem
-
-
-cfdisk /dev/sdc pour créer sdc1, etc ... 
-mdadm --create /dev/md1 --level=0 --raid-devices=4 /dev/sda1 /dev/sdb1 /dev/sdc1 /dev/sdd1
-
-root@tpl:~# modprobe raid0
-root@tpl:~# modprobe md
-
-mdadm --detail /dev/md1 to check
-mkfs.ext4 /dev/md0
-mkdir -p /data
-/etc/fstab : 	
-/dev/md1        /data   ext4    defaults        0       0
-
-```
-
-### Convert an audio file in mp3
-
-```
-ffmpeg -i test.wav -acodec mp3 test.mp3
-ffmpeg -i test.wav -acodec mp3 -ab 64k test.mp3  # Bitrate : 64k
-```
-
-### HAPROXY
-
-Specific search by IP (count)
-
-```
-awk '
-{
-    req = ""; srv = ""; code = "";
-    if (match($0, /haproxy_httpRequest="[^"]*"/)) req = substr($0, RSTART, RLENGTH);
-    if (match($0, /haproxy_serverName="[^"]*"/)) srv = substr($0, RSTART, RLENGTH);
-    if (match($0, /haproxy_statusCode="[^"]*"/)) code = substr($0, RSTART, RLENGTH);
-    if (req != "" && srv != "" && code != "") count[req " " srv " " code]++;
-}
-END {
-    for (i in count) print count[i], i;
-}' log | sort -nr
-```
-
-
-# Disk NTFS (dmesg log)
-> [] ntfs3: sdb2: It is recommened to use chkdsk.
-[] ntfs3: sdb2: volume is dirty and "force" flag is not set!
-
-To repair : 
-> ntfsfix /dev/sdb2
-> ntfsfix -d /dev/sdb2
