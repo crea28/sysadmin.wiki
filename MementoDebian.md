@@ -41,27 +41,40 @@
 
 ### Debian Upgrade
 #### From 11 to 12
-backup system and datas
-edit sources.list :%s/bullseye/bookworm/g
-apt update
-apt upgrade --without-new-pkgs
-apt full-upgrade
-apt --purge autoremove
-reboot
-lsb_release -a # to check, also cat /etc/debian_version
+- Backup system and datas
+- Edit sources.list
+> :%s/bullseye/bookworm/g
+- Update and upgrade
+> apt update
+
+> apt upgrade --without-new-pkgs
+
+> apt full-upgrade
+
+> apt --purge autoremove
+- Reboot
+> reboot
+- Last check
+> lsb_release -a
+
+> cat /etc/debian_version
 
 
 ### Debian Packages
 - Find and delete/purge broken packages
 > dpkg -l | grep "^iU"
+
 > apt-get remove --purge $(dpkg -l | grep "^iU" | awk '{print $2}')
 
 - Find and delete/purge old packages
 > dpkg -l | grep "^rc"
+
 > apt-get remove --purge $(dpkg -l | awk '/^rc/{print $2}')
 
 ### Journal Log
 - Purge log journal 
 > journalctl --disk-usage
+
 > journalctl --rotate # Force rotation
+
 > journalctl --vacuum-size=8M
