@@ -30,7 +30,8 @@
 | SELECT relname AS "relation", pg_size_pretty (pg_total_relation_size (C .oid)) AS  "total_size" FROM pg_class C LEFT JOIN pg_namespace N ON (N.oid = C .relnamespace) WHERE nspname NOT IN ('pg_catalog', 'information_schema' ) AND C .relkind <> 'i' AND nspname !~ '^pg_toast' ORDER BY pg_total_relation_size (C .oid) DESC|Show all table size|
 | SELECT pg_size_pretty(pg_total_relation_size('my_table'));|Show table size with index|
 | select pid,datname, backend_start from pg_stat_activity where (NOW() - pg_stat_activity.query_start) > INTERVAL '2 days' order by backend_start; |Show the old queries (more than x days)|
-| SELECT datname, COUNT(datid) FROM pg_stat_activity GROUP BY datname;|Show activy by database|
+| SELECT datname, COUNT(datid) FROM pg_stat_activity GROUP BY datname;|Show activity by database|
+| SELECT datname AS base_de_donnees,state,COUNT(*) AS nombre_sessions FROM pg_stat_activity WHERE datname IS NOT NULL GROUP BY datname, state ORDER BY base_de_donnees, nombre_sessions DESC;|Show activity by session (count)|
 | SELECT pg_terminate_backend(<pid of the process>)|Kill Query|
 | SELECT pg_cancel_backend(<pid of the process>)|Kill Query|
 
